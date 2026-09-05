@@ -167,8 +167,8 @@ class Items
         $this->includeSource = $this->params->get('include_source');
         $this->includeDisabled = $this->params->get('include_disabled');
         $this->depth = $this->params->get('depth');
-        $this->minDepth = $this->params->get('minDepth');
-        $this->maxDepth = $this->params->get('maxDepth');
+        $this->minDepth = $this->params->get('min_depth');
+        $this->maxDepth = $this->params->get('max_depth');
         $this->unique = $this->params->get('unique');
     }
 }

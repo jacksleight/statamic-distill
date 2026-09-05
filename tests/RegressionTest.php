@@ -1,6 +1,7 @@
 <?php
 
 use JackSleight\StatamicDistill\Facades\Distill;
+use Statamic\Facades\Antlers;
 use Statamic\Fields\Value;
 use Statamic\Fields\Values;
 
@@ -165,4 +166,18 @@ it('expands sets that do not match the type filter', function () {
     ], 'body');
 
     expect(Distill::query($value)->type('set:inner')->get())->toHaveCount(1);
+})->group('regression');
+
+it('applies min_depth and max_depth tag parameters', function () {
+    $value = makeValue([
+        'type' => 'replicator',
+        'sets' => makeSets(['block' => ['text_field' => 'text']]),
+    ], [
+        makeReplicatorSet('block', ['text_field' => 'One']),
+    ], 'builder');
+
+    $render = fn (string $template) => (string) Antlers::parse($template, ['builder' => $value], true);
+
+    expect($render('{{ distill:builder max_depth="1" }}[{{ info:path }}]{{ /distill:builder }}'))->toBe('[0]');
+    expect($render('{{ distill:builder min_depth="2" }}[{{ info:path }}]{{ /distill:builder }}'))->toBe('[0.text_field]');
 })->group('regression');

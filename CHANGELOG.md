@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 (Unreleased)
+
+- [fix] Tag min_depth and max_depth parameters had no effect
+
 ## 1.3.0 (2026-08-24)
 
 - [new] Improved query performance
