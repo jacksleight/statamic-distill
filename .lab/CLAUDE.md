@@ -89,6 +89,8 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 
 - **Saving an entry only indexed its items when the same index also listed a plain searchable for that collection.** `ItemProvider::contains()` asked the shared core provider with no keys, so it used whatever keys the last index built had left on it. It now checks the source against its own keys and asks a cloned provider configured with them. With the `tests` index cut down to `distill:collection:tests:sections` alone, saving the Disabled Sets entry indexes its three sections.
 
+- **A still's items leaked into every other index on save.** The updater runs every still configured for the collection and offers each item to every index, and `contains()` never asked which still produced it. `Manager::processSource()` now dedupes items by path and records the stills that produced each one in a `stills` supplement, and `contains()` requires one of the index's own. A runtime index on the `videos` still beside `tests` gets only the Kitchen Sink's videos, and `tests` only its sections.
+
 **Refuted or narrowed**
 
 - **Duplicate relations do not share an `info:path`.** Each resolved entry, term and asset is a fresh object (distinct `spl_object_id` for the two Royal Pavilion hits and the three seafront.jpg hits), so each keeps its own path, and `unique` keeps the first occurrence's. The shared-object worry only bites on objects the caller passes in, which is the supplement finding above.

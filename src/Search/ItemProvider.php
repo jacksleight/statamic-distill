@@ -58,7 +58,8 @@ class ItemProvider extends Provider
         }
 
         $source = $searchable->info->source;
-        if (! count(app(Manager::class)->getSourceStills($source, $this->keys))) {
+        $stills = collect(app(Manager::class)->getSourceStills($source, $this->keys));
+        if (! $stills->intersect($searchable->getSupplement('stills'))->count()) {
             return false;
         }
 

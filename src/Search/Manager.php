@@ -21,18 +21,24 @@ class Manager
     {
         $stills = $stills ?? $this->getSourceStills($source);
 
-        $stack = collect();
+        $items = [];
+        $handles = [];
 
         foreach ($stills as $handle) {
             $class = app('statamic.distill.stills')->get($handle);
             $still = app($class);
             $query = Distill::query($source);
             $still->apply($query, []);
-            $items = $query->get();
-            $stack = $stack->concat($items);
+            foreach ($query->get() as $item) {
+                $path = $item->getSupplement('info')->raw('path');
+                $items[$path] ??= $item;
+                $handles[$path][] = $handle;
+            }
         }
 
-        return $stack;
+        return collect($items)
+            ->each(fn ($item, $path) => $item->setSupplement('stills', $handles[$path]))
+            ->values();
     }
 
     public function processSources($sources, $stills)

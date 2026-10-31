@@ -19,8 +19,30 @@ class SectionsStill extends Still
     }
 }
 
+class QuotesStill extends Still
+{
+    protected static $handle = 'quotes';
+
+    public function apply($query, $values)
+    {
+        $query->path('builder.*')->type('set:quote');
+    }
+}
+
+class SetsStill extends Still
+{
+    protected static $handle = 'sets';
+
+    public function apply($query, $values)
+    {
+        $query->path('builder.*')->type('set:*');
+    }
+}
+
 beforeEach(function () {
     SectionsStill::register();
+    QuotesStill::register();
+    SetsStill::register();
 
     $blueprint = Blueprint::makeFromFields([
         'title' => ['type' => 'text'],
@@ -126,4 +148,25 @@ it('indexes items on save when the index lists only Distill searchables', functi
     makePage();
 
     expect(searchReferences('sections', 'Arrival'))->toBe(['distill::entry::page-one::builder.0']);
+});
+
+it('indexes only the items from the index\'s own stills', function () {
+    useSearchIndexes([
+        'sections' => ['distill:collection:pages:sections'],
+        'quotes' => ['distill:collection:pages:quotes'],
+        'sets' => ['distill:collection:pages:sets'],
+    ]);
+    createSearchIndexes();
+
+    makePage();
+
+    expect([
+        'sections' => [searchReferences('sections', 'Arrival'), searchReferences('sections', 'Departure')],
+        'quotes' => [searchReferences('quotes', 'Arrival'), searchReferences('quotes', 'Departure')],
+        'sets' => [searchReferences('sets', 'Arrival'), searchReferences('sets', 'Departure')],
+    ])->toBe([
+        'sections' => [['distill::entry::page-one::builder.0'], []],
+        'quotes' => [[], ['distill::entry::page-one::builder.1']],
+        'sets' => [['distill::entry::page-one::builder.0'], ['distill::entry::page-one::builder.1']],
+    ]);
 });
