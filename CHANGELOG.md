@@ -3,6 +3,16 @@
 ## 1.3.1 (Unreleased)
 
 - [fix] Tag min_depth and max_depth parameters had no effect
+- [fix] Saving a new entry failing when a Distill searchable is configured
+- [fix] Search index rebuilds indexing no items on Statamic 6
+- [fix] Distill searchables overwriting the keys of other searchables
+- [fix] Items only being indexed on save alongside a plain searchable
+- [fix] Items from one index's still being indexed in every other
+- [fix] Search results failing when an indexed item no longer exists
+- [fix] Bard fields being indexed as rendered HTML
+- [fix] Info parent not being restored after leaving a container
+- [fix] Bard tag failing on Bard fields saved as HTML
+- [fix] Info supplement being left on the source entry
 
 ## 1.3.0 (2026-08-24)
 
