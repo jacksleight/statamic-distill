@@ -100,3 +100,25 @@ it('records the parent set on nested items', function () {
 
     expect($item->info->parent->info->type)->toBe('set:second');
 });
+
+it('restores the parent after leaving a container', function () {
+    $value = replicatorWithSets([
+        makeReplicatorSet('first', [
+            'text_field' => 'One',
+            'inner_bard' => [makeBardSet('deep', ['text_field' => 'Deep'])],
+        ]),
+        makeReplicatorSet('second', ['text_field' => 'Two']),
+    ]);
+
+    expect(Distill::query($value)->get()->mapWithKeys(fn ($item) => [
+        $item->info->path => $item->info->parent?->info->path,
+    ])->all())->toBe([
+        '0' => '',
+        '0.text_field' => '0',
+        '0.inner_bard' => '0',
+        '0.inner_bard.0' => '0.inner_bard',
+        '0.inner_bard.0.attrs.values.text_field' => '0.inner_bard.0',
+        '1' => '',
+        '1.text_field' => '1',
+    ]);
+});

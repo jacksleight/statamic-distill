@@ -152,6 +152,7 @@ class Collector
         }
 
         if ($depth === 0 || $this->query->shouldExpand($item, $depth)) {
+            $parent = $this->parent;
             if (in_array($type, [
                 Distill::TYPE_VALUE_REPLICATOR,
                 Distill::TYPE_VALUE_BARD,
@@ -191,6 +192,7 @@ class Collector
             } elseif ($type === Distill::TYPE_RAW_OBJECT) {
                 $continue = $this->collectRawObject($value, $path);
             }
+            $this->parent = $parent;
         }
 
         return $continue;

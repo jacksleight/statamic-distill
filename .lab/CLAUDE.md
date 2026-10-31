@@ -70,7 +70,6 @@ Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch
 
 **Confirmed bugs**
 
-- **`info:parent` is wrong for every item after the first expanded container.** `Collector::$parent` is assigned before descending into a replicator, Bard, Grid, set or row, and never restored on the way back up, so siblings inherit the last container walked. In the Kitchen Sink `builder.1` reports `builder.0.content` as its parent, `builder.2` reports `builder.1`, and the root `content` field reports `builder.8.content`. Visible in the master table's parent column and in the card parents on `/tests/bard`. The tag docs' `info:parent:id` recipe depends on it.
 - **`distill:bard` breaks on `save_html` Bard fields.** `Distill::extractBard()` flattens each field's raw value, and a `save_html` field's raw value is an HTML string, so the result is a list of strings rather than ProseMirror nodes and `| bard_html` throws `Cannot access offset of type string on string` in `CoreModifiers::bardHtml()`. `/tests/bard-html` shows the bad value through `to_json` rather than crashing.
 - **A Bard search field is indexed as rendered HTML.** `Item::getSearchValue()` returns the `Value`, which the index stores as its string form, markup and unresolved `entry::` hrefs included, so `?q=strong` on `/tests/search` matches the Arrival section through its `<strong>` tag.
 - **The source entry keeps an `info` supplement after a query.** The collector calls `setSupplement('info')` on the object it walks, the depth 0 entry included, so after `distill:page` the page has `page:info:type` of `entry:tests` where it had none before (`/tests/relationships`, last panel), and `/tests/php` shows the same on an entry passed to `Distill::query()`.
@@ -92,6 +91,8 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 - **A still's items leaked into every other index on save.** The updater runs every still configured for the collection and offers each item to every index, and `contains()` never asked which still produced it. `Manager::processSource()` now dedupes items by path and records the stills that produced each one in a `stills` supplement, and `contains()` requires one of the index's own. A runtime index on the `videos` still beside `tests` gets only the Kitchen Sink's videos, and `tests` only its sections.
 
 - **One stale Distill result broke the whole search.** `ItemProvider::find()` returned null for an indexed item whose path no longer existed (content changed without a save, such as a deploy), and core's `transformResults()` threw `Call to a member function toSearchResult() on null`. It now drops missing items, as core's `Entries::find()` does. A planted `builder.99` document in the `tests` index gave a 500 on `/tests/search` before and a 200 after. An item whose path now holds a different item still resolves to that one, which is the same staleness core shows for an entry.
+
+- **`info:parent` was wrong for every item after the first expanded container.** `Collector::$parent` was set before descending into a replicator, Bard, Grid, set or row and never restored, so siblings inherited the last container walked. It is now restored on the way back up: in the Kitchen Sink `builder.1` and `builder.8` report `builder`, and root fields report none.
 
 **Refuted or narrowed**
 
