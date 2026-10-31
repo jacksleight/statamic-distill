@@ -42,8 +42,9 @@ class ItemProvider extends Provider
         foreach ($types as $type => $keys) {
             foreach ($keys as $key => $stills) {
                 $sources = $this->getSourceProvider($type, [$key])->provide();
-                $items = $manager->processSources($sources, $stills);
-                $stack = $stack->concat($items);
+                $references = is_string($sources->first());
+                $items = $manager->processSources($sources->map(fn ($source) => $references ? Data::find($source) : $source), $stills);
+                $stack = $stack->concat($references ? $items->map->getSearchReference() : $items);
             }
         }
 

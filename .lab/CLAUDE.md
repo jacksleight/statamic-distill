@@ -62,7 +62,7 @@ cd ~/Projects/jacksleight
 
 **Demo copy is light and written from nobody's point of view**: plain guide-style text about Brighton, no narrator. The images in `public/assets/brighton/` are flat illustrations drawn for the lab as SVG and rasterised, so there is no licence question.
 
-**The `sections` index has to be populated by saving the demo entry, not by `search:update`.** See the search findings below. Re-save it from the control panel, or with `Entry::find('eea709d1-127a-4f83-bf73-20102c801d6a')->save()` in tinker, before capturing the search slide.
+**Populate the `sections` index by saving the demo entry before capturing the search slide.** `search:update` indexes the same documents, but Comb keeps tied scores in insertion order, so a rebuild lists Palace Pier before Royal Pavilion where the slide, captured from a save, has them the other way round. Re-save it from the control panel, or with `Entry::find('eea709d1-127a-4f83-bf73-20102c801d6a')->save()` in tinker.
 
 ## Findings
 
@@ -72,7 +72,6 @@ Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch
 
 - **`info:parent` is wrong for every item after the first expanded container.** `Collector::$parent` is assigned before descending into a replicator, Bard, Grid, set or row, and never restored on the way back up, so siblings inherit the last container walked. In the Kitchen Sink `builder.1` reports `builder.0.content` as its parent, `builder.2` reports `builder.1`, and the root `content` field reports `builder.8.content`. Visible in the master table's parent column and in the card parents on `/tests/bard`. The tag docs' `info:parent:id` recipe depends on it.
 - **`distill:bard` breaks on `save_html` Bard fields.** `Distill::extractBard()` flattens each field's raw value, and a `save_html` field's raw value is an HTML string, so the result is a list of strings rather than ProseMirror nodes and `| bard_html` throws `Cannot access offset of type string on string` in `CoreModifiers::bardHtml()`. `/tests/bard-html` shows the bad value through `to_json` rather than crashing.
-- **`search:update` indexes no Distill items on Statamic 6.** Core's `Entries` searchable `provide()` now returns `pluck('reference')`, plain strings, and `ItemProvider::provide()` passes them straight to `Distill::query()`, which walks a string and finds nothing. A full rebuild therefore drops every Distill item from the index.
 - **Saving an entry only indexes its items when the same index also lists a plain searchable for that collection.** `ItemProvider::contains()` asks the shared core provider with no keys, so it relies on keys another searchable left on that instance. With only `distill:collection:demos:sections` the demo's sections never reached the index on save; adding `collection:demos` beside it, as the docs example happens to, made all three appear. One A/B test, so treat the mechanism as a strong hypothesis.
 - **A Bard search field is indexed as rendered HTML.** `Item::getSearchValue()` returns the `Value`, which the index stores as its string form, markup and unresolved `entry::` hrefs included, so `?q=strong` on `/tests/search` matches the Arrival section through its `<strong>` tag.
 - **The source entry keeps an `info` supplement after a query.** The collector calls `setSupplement('info')` on the object it walks, the depth 0 entry included, so after `distill:page` the page has `page:info:type` of `entry:tests` where it had none before (`/tests/relationships`, last panel), and `/tests/php` shows the same on an entry passed to `Distill::query()`.
@@ -84,6 +83,7 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 
 **Fixed on `main`**
 
+- **`search:update` indexed no Distill items on Statamic 6.** Core's searchables return references from `provide()` there, and a rebuild resolves them through each provider's `find()`, while Statamic 5 returns objects. `ItemProvider::provide()` walked the reference strings and found nothing; it now resolves them and returns references when its source provider did.
 - **Creating any entry threw a `TypeError` once an index listed a `distill:` searchable.** `Manager::processCurrentSource()` looked up the stored copy of a new entry, got null and processed it anyway, and `getSourceType(null)` made `restructureKeys()->only(null)` return every key. It now returns no items when there is no stored copy. Found while reproducing the `search:update` bug; a new `places` entry shows it.
 
 **Refuted or narrowed**
