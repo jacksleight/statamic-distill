@@ -116,6 +116,15 @@ class Collector
         $item = $value;
 
         if (in_array($primary, [
+            Distill::TYPE_ENTRY,
+            Distill::TYPE_TERM,
+            Distill::TYPE_ASSET,
+            Distill::TYPE_USER,
+        ])) {
+            $item = clone $item;
+        }
+
+        if (in_array($primary, [
             Distill::TYPE_VALUE,
             Distill::TYPE_CLASS,
         ]) || in_array($type, [

@@ -85,3 +85,26 @@ it('dedupes repeated relationships with unique', function () {
     expect(Distill::query($value)->type('asset:*')->get())->toHaveCount(3);
     expect(Distill::query($value)->type('asset:*')->unique(true)->get())->toHaveCount(2);
 });
+
+it('leaves the source entry without an info supplement', function () {
+    $blueprint = Blueprint::makeFromFields([
+        'title' => ['type' => 'text'],
+        'info' => ['type' => 'text'],
+    ]);
+
+    Blueprint::shouldReceive('in')->with('collections/pages')->andReturn(collect([$blueprint]));
+
+    Collection::make('pages')->save();
+
+    $entry = Entry::make()
+        ->collection('pages')
+        ->id('page-one')
+        ->slug('one')
+        ->data(['title' => 'One', 'info' => 'Opening times']);
+
+    $items = Distill::query($entry)->includeSource(true)->get();
+
+    expect($entry->hasSupplement('info'))->toBeFalse()
+        ->and((string) $entry->augmentedValue('info'))->toBe('Opening times')
+        ->and($items->first()->info->type)->toBe('entry:pages');
+});

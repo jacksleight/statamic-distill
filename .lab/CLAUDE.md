@@ -71,7 +71,6 @@ Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch
 **Confirmed bugs**
 
 - **A Bard search field is indexed as rendered HTML.** `Item::getSearchValue()` returns the `Value`, which the index stores as its string form, markup and unresolved `entry::` hrefs included, so `?q=strong` on `/tests/search` matches the Arrival section through its `<strong>` tag.
-- **The source entry keeps an `info` supplement after a query.** The collector calls `setSupplement('info')` on the object it walks, the depth 0 entry included, so after `distill:page` the page has `page:info:type` of `entry:tests` where it had none before (`/tests/relationships`, last panel), and `/tests/php` shows the same on an entry passed to `Distill::query()`.
 - **`text`, `bard` and `count` cannot be queried as `distill:{name}`.** The sub-tags win: with variables of those names in context, `distill:count` returns 0 and `distill:text` returns empty (`/tests/raw`). `from="count"` works.
 
 Read from source in the website's pre-launch QA on 2026-10-30, not run here:
@@ -94,6 +93,8 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 - **`info:parent` was wrong for every item after the first expanded container.** `Collector::$parent` was set before descending into a replicator, Bard, Grid, set or row and never restored, so siblings inherited the last container walked. It is now restored on the way back up: in the Kitchen Sink `builder.1` and `builder.8` report `builder`, and root fields report none.
 
 - **`distill:bard` broke on `save_html` Bard fields.** `Distill::extractBard()` flattened each field's raw value, and a `save_html` field's is an HTML string, so `| bard_html` threw `Cannot access offset of type string on string`. HTML strings are now converted to ProseMirror nodes the way core's `Bard::preProcess()` does, so the Bard HTML entry renders through `bard_html` with its heading and marks intact.
+
+- **The source entry kept an `info` supplement after a query.** The collector set the supplement on the object it walked, the depth 0 entry included, and a supplement beats the entry's own data in augmentation, so an entry with a real `info` field lost it to Distill's `Info` for the rest of the request. Entries, terms, assets and users are now cloned before the supplement goes on; `/tests/relationships` and `/tests/php` both report none left on the source.
 
 **Refuted or narrowed**
 
