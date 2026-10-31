@@ -49,7 +49,9 @@ class Manager
 
     public function processCurrentSource($source)
     {
-        $current = Data::find($source->reference());
+        if (! $current = Data::find($source->reference())) {
+            return collect();
+        }
 
         return $this->processSource($current);
     }

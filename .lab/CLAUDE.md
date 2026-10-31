@@ -82,6 +82,10 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 
 - **`distill:count` ignores `limit` and `offset`.** `Items::count()` counts the bare query, while `get()` goes through Statamic's `GetsQueryResults`, which applies them.
 
+**Fixed on `main`**
+
+- **Creating any entry threw a `TypeError` once an index listed a `distill:` searchable.** `Manager::processCurrentSource()` looked up the stored copy of a new entry, got null and processed it anyway, and `getSourceType(null)` made `restructureKeys()->only(null)` return every key. It now returns no items when there is no stored copy. Found while reproducing the `search:update` bug; a new `places` entry shows it.
+
 **Refuted or narrowed**
 
 - **Duplicate relations do not share an `info:path`.** Each resolved entry, term and asset is a fresh object (distinct `spl_object_id` for the two Royal Pavilion hits and the three seafront.jpg hits), so each keeps its own path, and `unique` keeps the first occurrence's. The shared-object worry only bites on objects the caller passes in, which is the supplement finding above.
