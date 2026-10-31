@@ -5,7 +5,7 @@
     <button class="rounded bg-zinc-950 px-3 py-1.5 text-sm text-white">Search</button>
 </form>
 
-{{ partial:panel heading='search:results index="tests"' expect="entries from the tests collection mixed with their section sets as distill:set:section results, each linking back with an id anchor. search:update drops every Distill item on Statamic 6, so populate by re-saving the entries; ?q=strong matching Arrival shows the Bard field indexed as HTML" }}
+{{ partial:panel heading='search:results index="tests"' expect="entries from the tests collection mixed with their section sets as distill:set:section results, each linking back with an id anchor. Populate with search:update or by re-saving the entries; ?q=strong finds only the Bard HTML entry, which stores its Bard as HTML, and no section, because Bard fields are indexed as ProseMirror" }}
     <ul class="space-y-2">
         {{ search:results index="tests" }}
             {{ if no_results }}

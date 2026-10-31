@@ -8,6 +8,10 @@
     <p>{{ distill:text from="page" }}</p>
 {{ /partial:panel }}
 
-{{ partial:panel heading='{ distill:bard from="page" } | to_json' expect="a ProseMirror document; it comes back as the raw HTML strings, so piping it to bard_html throws a TypeError" }}
+{{ partial:panel heading='{ distill:bard from="page" } | to_json' expect="a ProseMirror document, converted from the HTML strings" }}
     <pre class="font-mono text-xs whitespace-pre-wrap">{{ { distill:bard from="page" } | to_json }}</pre>
+{{ /partial:panel }}
+
+{{ partial:panel heading='{ distill:bard from="page" } | bard_html' expect="both fields' content as one document, headings and marks intact" }}
+    {{ { distill:bard from="page" } | bard_html }}
 {{ /partial:panel }}
