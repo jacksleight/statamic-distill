@@ -29,7 +29,7 @@ Stills are discovered automatically. The handle is the snake cased class name, s
 
 ## Applying Stills
 
-Apply a still with the `still` parameter. More than one can be applied by separating them with a pipe, and any other parameters on the tag are applied as well:
+Apply a still with the `still` parameter. More than one can be applied by separating them with a pipe, and any other parameters on the tag are applied as well. They're applied in turn, so a later still's `type` and `path` replace an earlier one's, while conditions add up:
 
 ```antlers
 {{ distill:page still="videos" limit="3" }}

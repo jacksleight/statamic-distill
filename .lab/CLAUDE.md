@@ -100,8 +100,8 @@ Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch
 
 - **`where('enabled', false)` matches every set**, not just disabled ones, because enabled sets have no `enabled` key and the comparison is loose (`null == false`). `whereNotNull('enabled')`, or `enabled:exists="true"` in the tag, isolates the disabled sets (`/tests/disabled-sets`, last two panels).
 - **The README's Grid example returns nothing until a category is chosen.** With no `?category`, `:category:is="get:category"` becomes `where('category', '=', null)`; that is Statamic's own condition handling, the same as the collection tag.
-- **The docs' "Query a raw array" example uses `distill:tags`**, but a list field is `value:list`, which Distill does not walk, so it returns nothing on a real `tags` field. It works on a raw array variable.
-- **Two stills on one query do not combine their types.** `still="sections|videos"` returns the videos: the second still's `type()` and `path()` replace the first's.
+- **The docs' "Query a raw array" example uses `distill:tags`**, but a list field is `value:list`, which Distill does not walk, so it returns nothing on a real `tags` field. It works on a raw array variable, and the example now uses `distill:sizes` over one.
+- **Two stills on one query do not combine their types.** `still="sections|videos"` returns the videos: the second still's `type()` and `path()` replace the first's. The stills page now says so.
 - **`distill:text` includes every text field**, URLs and CTA labels among them.
 - **`text`, `bard` and `count` cannot be queried as `distill:{name}`.** The sub-tags win: with variables of those names in context, `distill:count` returns 0 and `distill:text` returns empty (`/tests/raw`). `from="count"` works. Left as it is, because an explicit sub-tag method always beats the wildcard in Statamic's tags; the tag docs' Basic Usage now says those names need `from`.
 

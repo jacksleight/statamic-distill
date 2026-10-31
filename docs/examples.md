@@ -103,12 +103,12 @@ order: 60
 
 ### Query a raw array
 
-Raw arrays and objects are walked just like fields, with each element typed as `raw:*`. Scalars are wrapped so their value is available as `value`:
+A raw array or object in the context, such as one passed to the view, is walked just like a field, with each element typed as `raw:*`. Scalars are wrapped so their value is available as `value`:
 
 ```antlers
-{{ distill:tags type="raw:string" sort="value" }}
+{{ distill:sizes type="raw:string" sort="value" }}
     <span>{{ value }}</span>
-{{ /distill:tags }}
+{{ /distill:sizes }}
 ```
 
 ---
