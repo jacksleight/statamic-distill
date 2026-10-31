@@ -1,0 +1,57 @@
+title: 'Bard HTML'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              required: true
+              validate:
+                - required
+          -
+            handle: summary
+            field:
+              type: text
+              display: Summary
+          -
+            handle: content
+            field:
+              type: bard
+              display: Content
+              save_html: true
+              buttons:
+                - h2
+                - bold
+                - italic
+                - anchor
+          -
+            handle: builder
+            field:
+              type: replicator
+              display: Builder
+              sets:
+                main:
+                  display: Main
+                  sets:
+                    section:
+                      display: Section
+                      fields:
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: Heading
+                        -
+                          handle: content
+                          field:
+                            type: bard
+                            display: Content
+                            save_html: true
+                            buttons:
+                              - bold
+                              - italic

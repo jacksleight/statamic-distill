@@ -1,0 +1,7 @@
+title: Places
+route: '/places/{slug}'
+layout: demo
+template: places/show
+sort_by: title
+sort_dir: asc
+revisions: false

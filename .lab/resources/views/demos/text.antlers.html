@@ -1,0 +1,12 @@
+{{ text = { distill:text from="builder" } }}
+{{ excerpt = text | safe_truncate(155, '…') }}
+
+<meta name="description" content="{{ excerpt }}">
+<div class="shot">
+    <div class="shot-excerpt">
+<h2>{{ title }}</h2>
+<p>{{ excerpt }}</p>
+<p>{{ text | word_count }} words ·
+    {{ text | read_time }} min read</p>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:page type="**"' expect="every item in the entry, with paths matching the stored data and Bard set fields under attrs.values" }}
+    <table class="w-full text-left">
+        <thead class="font-mono text-xs text-zinc-400">
+            <tr><th class="pb-2 pr-4 font-normal">#</th><th class="pb-2 pr-4 font-normal">info:type</th><th class="pb-2 pr-4 font-normal">info:path</th><th class="pb-2 pr-4 font-normal">info:name</th><th class="pb-2 pr-4 font-normal">info:parent:info:path</th><th class="pb-2 font-normal">depth</th></tr>
+        </thead>
+        <tbody>
+            {{ distill:page type="**" }}
+                <tr class="border-t border-zinc-950/5 align-top font-mono text-xs">
+                    <td class="py-1 pr-4 text-zinc-400">{{ index }}</td>
+                    <td class="py-1 pr-4 text-zinc-950">{{ info:type }}</td>
+                    <td class="py-1 pr-4">{{ info:path }}</td>
+                    <td class="py-1 pr-4">{{ info:name }}</td>
+                    <td class="py-1 pr-4 text-zinc-500">{{ info:parent:info:path }}</td>
+                    <td class="py-1">{{ info:path | explode('.') | length }}</td>
+                </tr>
+            {{ /distill:page }}
+        </tbody>
+    </table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:count from="page" type="**"' }}
+    {{ distill:count from="page" type="**" }}
+{{ /partial:panel }}

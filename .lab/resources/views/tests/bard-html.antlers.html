@@ -1,0 +1,13 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:page type="**"' expect="value:bard at content and builder.0.content with no node or mark items, since an HTML string has none" }}
+    <table>{{ distill:page type="**" }}{{ partial:row note="&nbsp;" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:text from="page"' expect="the HTML stripped to text" }}
+    <p>{{ distill:text from="page" }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='{ distill:bard from="page" } | to_json' expect="a ProseMirror document; it comes back as the raw HTML strings, so piping it to bard_html throws a TypeError" }}
+    <pre class="font-mono text-xs whitespace-pre-wrap">{{ { distill:bard from="page" } | to_json }}</pre>
+{{ /partial:panel }}

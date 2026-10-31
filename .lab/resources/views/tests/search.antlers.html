@@ -1,0 +1,20 @@
+{{ partial:heading }}
+
+<form class="mt-4 flex gap-2" method="get">
+    <input class="rounded bg-white px-3 py-1.5 text-sm ring-1 ring-zinc-950/10" name="q" value="{{ get:q ?? 'arches' }}">
+    <button class="rounded bg-zinc-950 px-3 py-1.5 text-sm text-white">Search</button>
+</form>
+
+{{ partial:panel heading='search:results index="tests"' expect="entries from the tests collection mixed with their section sets as distill:set:section results, each linking back with an id anchor. search:update drops every Distill item on Statamic 6, so populate by re-saving the entries; ?q=strong matching Arrival shows the Bard field indexed as HTML" }}
+    <ul class="space-y-2">
+        {{ search:results index="tests" }}
+            {{ if no_results }}
+                <li class="font-mono text-xs">no_results</li>
+            {{ elseif result_type == 'distill:set:section' }}
+                <li><a class="underline" href="{{ info:source:url }}#{{ id }}">{{ heading }}</a> <span class="font-mono text-xs text-zinc-500">{{ result_type }} @ {{ info:path }} in {{ info:source:title }}</span></li>
+            {{ else }}
+                <li><a class="underline" href="{{ url }}">{{ title }}</a> <span class="font-mono text-xs text-zinc-500">{{ result_type }}</span></li>
+            {{ /if }}
+        {{ /search:results }}
+    </ul>
+{{ /partial:panel }}

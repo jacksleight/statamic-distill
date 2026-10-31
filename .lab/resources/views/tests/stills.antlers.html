@@ -1,0 +1,21 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:page still="sections"' expect="Arrival and Evening" }}
+    <table>{{ distill:page still="sections" }}{{ partial:row :note="heading" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page still="sections" limit="1"' expect="Arrival" }}
+    <table>{{ distill:page still="sections" limit="1" }}{{ partial:row :note="heading" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page still="videos"' expect="both videos" }}
+    <table>{{ distill:page still="videos" }}{{ partial:row note="{{ title }} / {{ url }}" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page still="videos" provider="vimeo"' expect="the Vimeo video only" }}
+    <table>{{ distill:page still="videos" provider="vimeo" }}{{ partial:row note="{{ title }} / {{ url }}" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page still="sections|videos"' expect="both stills apply in order and the second replaces the type and path of the first, so this returns the videos" }}
+    <table>{{ distill:page still="sections|videos" }}{{ partial:row :note="heading ?? title" }}{{ /distill:page }}</table>
+{{ /partial:panel }}

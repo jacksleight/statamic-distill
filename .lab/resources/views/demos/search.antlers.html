@@ -1,0 +1,11 @@
+<div class="shot">
+    <div class="shot-search">
+        <p class="shot-query">{{ get:q }}</p>
+{{ search:results index="sections" }}
+    <a href="{{ info:source:url }}#{{ id }}">
+        <b>{{ heading }}</b>
+        <span>{{ info:source:url }}#{{ id }}</span>
+    </a>
+{{ /search:results }}
+    </div>
+</div>

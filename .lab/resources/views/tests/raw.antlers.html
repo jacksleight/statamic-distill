@@ -1,0 +1,60 @@
+{{?
+$array_example = [
+    ['id' => 1, 'name' => 'Hove', 'enabled' => true, 'counter' => 123],
+    ['id' => 2, 'name' => 'Kemptown', 'enabled' => false, 'counter' => 456],
+    ['id' => 3, 'name' => 'Preston Park', 'enabled' => true, 'counter' => 789],
+];
+$object_example = [
+    (object) ['id' => 1, 'name' => 'Hove', 'enabled' => true],
+    (object) ['id' => 2, 'name' => 'Kemptown', 'enabled' => false],
+];
+$float_example = [1.2, 1.4, 1.3];
+$mixed_example = [
+    'text' => 'Pebbles',
+    'number' => 3,
+    'flag' => true,
+    'nothing' => null,
+    'when' => \Carbon\Carbon::parse('2026-07-01 12:00'),
+    'nested' => ['a' => [1, 2]],
+];
+$text = ['one', 'two'];
+$bard = ['one', 'two'];
+$count = ['one', 'two'];
+?}}
+
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:array_example depth="1" paginate="2"' expect="raw:array rows with their keys as fields, two per page" }}
+    {{ distill:array_example depth="1" paginate="2" }}
+        <table>{{ items }}{{ partial:row note="{{ id }} {{ name }} {{ counter }}" }}{{ /items }}</table>
+        {{ paginate }}<p class="mt-2 font-mono text-xs">{{ current_page }} of {{ total_pages }}</p>{{ /paginate }}
+    {{ /distill:array_example }}
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:array_example depth="1" enabled:is="true" sort="counter:desc"' expect="Preston Park then Hove" }}
+    <table>{{ distill:array_example depth="1" enabled:is="true" sort="counter:desc" }}{{ partial:row :note="name" }}{{ /distill:array_example }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:object_example depth="1"' expect="raw:object, properties readable as fields" }}
+    <table>{{ distill:object_example depth="1" }}{{ partial:row :note="name" }}{{ /distill:object_example }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:float_example sort="value:desc"' expect="raw:float 1.4, 1.3, 1.2" }}
+    <table>{{ distill:float_example sort="value:desc" }}{{ partial:row :note="value" }}{{ /distill:float_example }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:mixed_example type="**"' expect="raw:string, raw:integer, raw:boolean, raw:null, class:Carbon\Carbon, raw:array and the nested values" }}
+    <table>{{ distill:mixed_example type="**" }}{{ partial:row note="&nbsp;" }}{{ /distill:mixed_example }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:tags type="raw:string" sort="value"' expect="nothing: tags is a list field (value:list), which Distill does not walk" }}
+    <table>{{ distill:tags type="raw:string" sort="value" }}{{ partial:row :note="value" }}{{ /distill:tags }}</table>
+    <p class="font-mono text-xs">distill:count from="page" type="value:list" = {{ distill:count from="page" type="value:list" }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:text / distill:bard / distill:count with variables named text, bard and count' expect="the sub-tags win, so none of these walk the variable; from= does" }}
+    <p class="font-mono text-xs">distill:count = "{{ distill:count }}"</p>
+    <p class="font-mono text-xs">distill:text = "{{ distill:text }}"</p>
+    <p class="font-mono text-xs">distill from="count" type="raw:string" =</p>
+    <table>{{ distill from="count" type="raw:string" }}{{ partial:row :note="value" }}{{ /distill }}</table>
+{{ /partial:panel }}

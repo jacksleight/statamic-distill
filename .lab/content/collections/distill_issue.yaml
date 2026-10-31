@@ -1,0 +1,7 @@
+title: 'Distill Issue'
+route: '/issue/{slug}'
+layout: layout
+template: issue
+sort_by: title
+sort_dir: asc
+revisions: false

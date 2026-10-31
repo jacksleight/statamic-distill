@@ -1,0 +1,29 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:content type="node:*"' expect="headings, paragraphs, text nodes, the list and its items; the Bard sets are set:*, not nodes" }}
+    <table>{{ distill:content type="node:*" }}{{ partial:row :note="text" }}{{ /distill:content }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="mark:*"' expect="mark:bold, mark:link and mark:italic, from the builder and the root Bard" }}
+    <table>{{ distill:page type="mark:*" }}{{ partial:row :note="attrs:href" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="mark:link"' expect="an entry:: link and an external link" }}
+    <table>{{ distill:page type="mark:link" }}{{ partial:row :note="attrs:href" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="node:heading"' expect="the heading in the first section and the root Bard heading" }}
+    <table>{{ distill:page type="node:heading" }}{{ partial:row :note="content | bard_text" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="node:image"' expect="the inline image, at a Bard node path" }}
+    <table>{{ distill:page type="node:image" }}{{ partial:row :note="attrs:src" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="set:*"' expect="builder sets at builder.N, Bard sets at their node index, cards inside a Bard set under attrs.values" }}
+    <table>{{ distill:page type="set:*" }}{{ partial:row :note="info:name" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="set:card" info:parent:info:type' expect="each card's parent is the replicator value holding it" }}
+    <table>{{ distill:page type="set:card" }}{{ partial:row note="{{ info:parent:info:type }} @ {{ info:parent:info:path }}" }}{{ /distill:page }}</table>
+{{ /partial:panel }}

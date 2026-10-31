@@ -1,0 +1,34 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:text from="builder"' expect="every text, textarea and Bard value in the builder, joined with spaces, no markup" }}
+    <p>{{ distill:text from="builder" }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='"builder" | distill_text' expect="the same as above" }}
+    <p>{{ "builder" | distill_text }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:text from="page"' expect="every text field in the entry, including the root Bard, the markdown notes and the excerpt" }}
+    <p>{{ distill:text from="page" }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:text from="content"' expect="the root Bard itself, through include_source" }}
+    <p>{{ distill:text from="content" }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='{ distill:bard from="builder" } | bard_html' expect="the Bard content of every builder set as one document" }}
+    <div class="content">{{ { distill:bard from="builder" } | bard_html }}</div>
+{{ /partial:panel }}
+
+{{ partial:panel heading='"builder" | distill_bard | bard_text' }}
+    <p>{{ "builder" | distill_bard | bard_text }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='{ distill:bard from="content" } | bard_html' expect="the root Bard, sets included" }}
+    <div class="content">{{ { distill:bard from="content" } | bard_html }}</div>
+{{ /partial:panel }}
+
+{{ partial:panel heading="headings = { distill:bard from=&quot;builder&quot; } | bard_items | where('type', 'heading')" }}
+    {{ headings = { distill:bard from="builder" } | bard_items | where('type', 'heading') }}
+    <ul>{{ headings }}<li>#{{ content | bard_text | slugify }} {{ content | bard_text }}</li>{{ /headings }}</ul>
+{{ /partial:panel }}

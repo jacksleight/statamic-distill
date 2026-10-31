@@ -1,0 +1,21 @@
+<nav class="shrink-0 sm:w-44">
+    <a href="/" class="text-sm font-semibold tracking-tight text-zinc-950">Distill Lab</a>
+    <p class="mt-5 px-2 font-mono text-xs tracking-wide text-zinc-400 uppercase">Entries</p>
+    <ul class="mt-1 space-y-0.5">
+        {{ collection:tests }}
+            {{ partial:nav-item :url="url" :label="title" }}
+        {{ /collection:tests }}
+    </ul>
+    <p class="mt-5 px-2 font-mono text-xs tracking-wide text-zinc-400 uppercase">Kitchen Sink</p>
+    <ul class="mt-1 space-y-0.5">
+        {{ config:lab:surfaces }}
+            {{ partial:nav-item url="/tests/{{ slug }}" :label="title" }}
+        {{ /config:lab:surfaces }}
+        {{ partial:nav-item url="/tests/php" label="PHP" }}
+    </ul>
+    <p class="mt-5 px-2 font-mono text-xs tracking-wide text-zinc-400 uppercase">Demos</p>
+    <ul class="mt-1 space-y-0.5">
+        {{ partial:nav-item url="/demos/brighton" label="A day in Brighton" }}
+    </ul>
+    <a href="/cp" class="mt-5 inline-block px-2 text-sm text-zinc-500 underline decoration-zinc-950/20 underline-offset-3 hover:text-zinc-950">Control Panel</a>
+</nav>

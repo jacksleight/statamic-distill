@@ -1,0 +1,22 @@
+title: 'Distill Issue'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              required: true
+              validate:
+                - required
+          -
+            handle: summary
+            field:
+              type: text
+              display: Summary
+          -
+            import: surface

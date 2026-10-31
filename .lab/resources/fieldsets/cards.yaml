@@ -1,0 +1,29 @@
+title: Cards
+fields:
+  -
+    handle: cards
+    field:
+      type: replicator
+      display: Cards
+      sets:
+        main:
+          display: Main
+          sets:
+            card:
+              display: Card
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                -
+                  handle: text
+                  field:
+                    type: textarea
+                    display: Text
+            cta:
+              display: CTA
+              fields:
+                -
+                  import: cta

@@ -1,0 +1,5 @@
+<section class="mt-6 overflow-hidden rounded-xl bg-white ring-1 ring-zinc-950/5">
+    <h2 class="border-b border-zinc-950/5 px-5 py-2.5 font-mono text-xs text-zinc-600">{{ heading }}</h2>
+    {{ if expect }}<p class="border-b border-zinc-950/5 bg-amber-50 px-5 py-2 text-xs text-amber-900">Expect: {{ expect }}</p>{{ /if }}
+    <div class="overflow-x-auto p-5 text-sm">{{ slot }}</div>
+</section>

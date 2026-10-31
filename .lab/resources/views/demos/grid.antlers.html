@@ -1,0 +1,13 @@
+<div class="shot">
+    <div class="shot-menu">
+{{ distill:kiosk_menu depth="1" paginate="3"
+    :category:is="get:category" sort="price" }}
+    {{ items }}
+        <p>{{ name }} <b>£{{ price }}</b></p>
+    {{ /items }}
+    {{ paginate }}
+        {{ current_page }} of {{ total_pages }}
+    {{ /paginate }}
+{{ /distill:kiosk_menu }}
+    </div>
+</div>

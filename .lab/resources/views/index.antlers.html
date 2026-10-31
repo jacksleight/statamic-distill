@@ -1,0 +1,42 @@
+<header>
+    <p class="font-mono text-xs tracking-wide text-zinc-500 uppercase">jacksleight/statamic-distill</p>
+    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-zinc-950">{{ title }}</h1>
+    <p class="mt-2 max-w-[60ch] text-pretty text-zinc-600">Each entry carries its own content and template. The kitchen sink pages all load the Kitchen Sink entry as the page, so every query there reads it through distill:page and its field names, exactly as the docs do.</p>
+</header>
+
+<h2 class="mt-8 font-mono text-xs tracking-wide text-zinc-500 uppercase">Entries</h2>
+<ul class="mt-2 grid gap-px overflow-hidden rounded-xl bg-zinc-950/5 ring-1 ring-zinc-950/5">
+    {{ collection:tests }}
+        <li class="relative bg-white p-5">
+            <h3 class="text-sm font-medium tracking-tight text-zinc-950"><a href="{{ url }}" class="before:absolute before:inset-0">{{ title }}</a></h3>
+            <p class="mt-1 text-sm text-pretty text-zinc-600">{{ summary }}</p>
+        </li>
+    {{ /collection:tests }}
+</ul>
+
+<h2 class="mt-8 font-mono text-xs tracking-wide text-zinc-500 uppercase">Kitchen Sink</h2>
+<ul class="mt-2 grid gap-px overflow-hidden rounded-xl bg-zinc-950/5 ring-1 ring-zinc-950/5">
+    {{ config:lab:surfaces }}
+        <li class="relative bg-white p-5">
+            <h3 class="text-sm font-medium tracking-tight text-zinc-950"><a href="/tests/{{ slug }}" class="before:absolute before:inset-0">{{ title }}</a></h3>
+            <p class="mt-1 text-sm text-pretty text-zinc-600">{{ summary }}</p>
+        </li>
+    {{ /config:lab:surfaces }}
+    <li class="relative bg-white p-5">
+        <h3 class="text-sm font-medium tracking-tight text-zinc-950"><a href="/tests/php" class="before:absolute before:inset-0">PHP</a></h3>
+        <p class="mt-1 text-sm text-pretty text-zinc-600">Distill::query() from a route closure, printed as plain text: array types, unsplit pipes, a Value source, and whether the source entry keeps an info supplement afterwards.</p>
+    </li>
+</ul>
+
+<h2 class="mt-8 font-mono text-xs tracking-wide text-zinc-500 uppercase">Demos</h2>
+<ul class="mt-2 grid gap-px overflow-hidden rounded-xl bg-zinc-950/5 ring-1 ring-zinc-950/5">
+    <li class="relative bg-white p-5">
+        <h3 class="text-sm font-medium tracking-tight text-zinc-950"><a href="/demos/brighton" class="before:absolute before:inset-0">A day in Brighton</a></h3>
+        <p class="mt-1 text-sm text-pretty text-zinc-600">The page the marketplace slides are taken from.</p>
+    </li>
+    {{ config:lab:demos }}
+        <li class="relative bg-white p-5">
+            <h3 class="text-sm font-medium tracking-tight text-zinc-950"><a href="/demos/brighton/{{ slug }}" class="before:absolute before:inset-0">{{ title }}</a></h3>
+        </li>
+    {{ /config:lab:demos }}
+</ul>

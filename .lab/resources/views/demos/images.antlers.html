@@ -1,0 +1,11 @@
+<div class="shot">
+    <div class="shot-images">
+{{ distill:page type="asset:*"
+    is_image:is="true" unique="true" }}
+    <figure>
+        <img src="{{ url }}" alt="{{ alt }}">
+        <figcaption>{{ info:path }}</figcaption>
+    </figure>
+{{ /distill:page }}
+    </div>
+</div>

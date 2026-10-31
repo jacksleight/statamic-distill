@@ -1,0 +1,32 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:page path="builder.*" type="set:section"' expect="3" }}
+    {{ count = { distill:count from="page" path="builder.*" type="set:section" } }}
+    <p class="font-mono text-xs">{{ count }} {{ if count == 3 }}PASS{{ else }}FAIL{{ /if }}</p>
+    <table>{{ distill:page path="builder.*" type="set:section" }}{{ partial:row :note="heading" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page path="builder.*" type="set:section" include_disabled="true"' expect="4, the disabled one with enabled false" }}
+    {{ count = { distill:count from="page" path="builder.*" type="set:section" include_disabled="true" } }}
+    <p class="font-mono text-xs">{{ count }} {{ if count == 4 }}PASS{{ else }}FAIL{{ /if }}</p>
+    <table>{{ distill:page path="builder.*" type="set:section" include_disabled="true" }}{{ partial:row note="{{ heading }} / enabled: {{ enabled === false ? 'false' : 'unset' }}" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="set:card"' expect="0, the cards sit inside a disabled Bard set" }}
+    {{ count = { distill:count from="page" type="set:card" } }}
+    <p class="font-mono text-xs">{{ count }} {{ if count == 0 }}PASS{{ else }}FAIL{{ /if }}</p>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="set:card" include_disabled="true"' expect="2" }}
+    {{ count = { distill:count from="page" type="set:card" include_disabled="true" } }}
+    <p class="font-mono text-xs">{{ count }} {{ if count == 2 }}PASS{{ else }}FAIL{{ /if }}</p>
+    <table>{{ distill:page type="set:card" include_disabled="true" }}{{ partial:row :note="title" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="set:*" include_disabled="true" enabled:is="false"' expect="the disabled section and card set only; in fact every set matches, because enabled sets have no enabled key and null loosely equals false" }}
+    <table>{{ distill:page type="set:*" include_disabled="true" enabled:is="false" }}{{ partial:row :note="heading" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="set:*" include_disabled="true" enabled:exists="true"' expect="the disabled section and the disabled card set" }}
+    <table>{{ distill:page type="set:*" include_disabled="true" enabled:exists="true" }}{{ partial:row :note="info:name" }}{{ /distill:page }}</table>
+{{ /partial:panel }}

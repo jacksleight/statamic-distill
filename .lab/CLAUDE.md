@@ -1,0 +1,122 @@
+# Distill Lab
+
+A Statamic 6 site that exists only to develop and test `jacksleight/statamic-distill`. The package is pulled in over a composer path repository (`../statamic-distill`, constraint `*`), so `vendor/jacksleight/statamic-distill` is a symlink into the package's working tree and edits there are live here with no rebuild. The lab always sees whatever branch the package is on, including uncommitted work.
+
+Herd parks `~/Packages`, so the site answers on http://statamic-distill--lab.test/ with no vhost step. The control panel is at `/cp`. The addon ships no control panel assets, so there is nothing to symlink into `public/vendor`.
+
+## Structure
+
+There are two kinds of test page, and every one is listed on the home page at `/`.
+
+**Entries** in the `tests` collection, routed at `/tests/{slug}`. Each has its own blueprint in `resources/blueprints/collections/tests/` and its own template on its `template` key. All but `bard_html` import the `surface` fieldset (`resources/fieldsets/surface.yaml`), which holds every field shape Distill walks.
+
+| Entry | Template | What it exercises |
+| ----- | -------- | ----------------- |
+| `/tests/kitchen-sink` | `tests/types` | The master table: `distill:page type="**"` with `info` type, path, name, parent path and depth for every item, over a builder (section, image, gallery, quote, video, cta, and a cards set whose Bard holds a card set replicator), a root Bard with sets, a typed Grid (`dtl_type: part`), an untyped Grid (`row:unknown`), assets, entries, terms, users, markdown, textarea and a list |
+| `/tests/empty-fields` | `tests/types` | The same table over fields saved empty, sets with nothing filled in, and fields never saved |
+| `/tests/disabled-sets` | `tests/disabled` | The old lab's `about-our-company` fixture, ported: 3 vs 4 sections and 0 vs 2 cards with `include_disabled`, each count marked PASS or FAIL |
+| `/tests/bard-html` | `tests/bard-html` | Bard fields with `save_html`, stored as HTML strings |
+
+**Kitchen sink surfaces**, registered in `routes/web.php` from the `surfaces` list in `config/lab.php`. Each mounts its template with `Route::statamic(..., ['load' => <kitchen-sink id>])`, so the Kitchen Sink entry is the page and every query reads it through `distill:page` and its field names, exactly as the docs write them.
+
+| Surface | What it exercises |
+| ------- | ----------------- |
+| `/tests/paths-depth` | Path wildcards and alternatives, `depth`, `min_depth`, `max_depth`, `expand`, `include_source`, the `attrs.values` splice in Bard set paths, and `type="*"` |
+| `/tests/relationships` | Assets, entries, terms and users from every depth, `unique` on and off, the `info:path` reported for duplicates, inline Bard images, and whether the page keeps an `info` supplement |
+| `/tests/grid` | `paginate` with `:category:is="get:category"` and `:sort="get:sort"` (links for each query string), `as`, `no_results`, `total_results`, `distill:count`, `limit`, `offset`, `row:part` vs `row:unknown` |
+| `/tests/bard` | Node and mark types, links, headings, inline images, set paths and each card's parent |
+| `/tests/text-bard` | `distill:text`, `distill_text`, `distill:bard`, `distill_bard`, `bard_html`, `bard_text` and the `bard_items` headings recipe |
+| `/tests/raw` | Inline arrays, stdClass objects, floats, a mixed array with a Carbon date, the list field, and variables named `text`, `bard` and `count` |
+| `/tests/stills` | `app/Stills/Sections.php`, `app/Stills/Videos.php` (reads a `provider` parameter), `limit` with a still, and two stills at once |
+| `/tests/search` | The `tests` index in `config/statamic/search.php`, results branching on `result_type` with `#id` anchors |
+| `/tests/php` | A route closure printing `Distill::query()` results as plain text: array types, unsplit pipes, a `Value` source with `paginate`, and the supplement left on the source entry |
+
+Every panel carries an **Expect** line saying what correct output is. Where a panel shows something else, that is a finding, listed below, not a broken test.
+
+`distill_issue` (`/issue/{slug}`) is the repro slot: an empty collection whose blueprint imports the same `surface` fieldset and whose `issue` template prints the master table. The `places` collection exists to be linked to from the entries fields and CTAs.
+
+## Demos and screenshots
+
+The `demos` collection (`/demos/{slug}`, layout `demo`, template `demos/show`) holds one entry, **A day in Brighton**, written and styled as a real page: a builder with a hero, three sections of several paragraphs each with Bard bold and links, a gallery, a quote, three video sets and a cards set with a CTA inside its nested card replicator, plus a `kiosk_menu` Grid (`dtl_type: menu_item`) long enough to paginate.
+
+**The demo exists to be photographed.** It is the source of the Statamic Marketplace gallery slides. Each slide has a page of its own under `/demos/brighton/{slug}` (the `demos` list in `config/lab.php`), holding exactly the code the slide shows and rendering its real output as a tight white card:
+
+| Page | Slide |
+| ---- | ----- |
+| `/demos/brighton/images` | Find every image, captioned with `info:path` |
+| `/demos/brighton/text` | `distill:text` over the whole builder, headings included, captured once and reused for a `safe_truncate` meta description and excerpt, a `word_count` and a `read_time`. The sections carry several paragraphs each so the numbers read like a real page. Section text is also what the search slide matches, so after changing it re-save the entry and check `/demos/brighton/search?q=sea` still lists the same sections in the same order |
+| `/demos/brighton/grid?category=sweet` | The kiosk menu filtered, sorted and paginated |
+| `/demos/brighton/search?q=sea` | Section results from the `sections` index |
+| `/demos/brighton/php` | The PHP query in `routes/web.php`, run for real |
+
+**The code on each page must match its slide character for character.** If one changes, change the other. The kiosk prices all have non-zero pence so `{{ price }}` prints them without `format_number`, which would push the slide's code line past what fits on a panel.
+
+The capture pipeline is not in this lab. It is the `code-capture` skill in the website project, pointed at these URLs, and the slides are authored on the package entry there with the `code-slides` skill:
+
+```
+cd ~/Projects/jacksleight
+.claude/skills/code-capture/scripts/capture statamic-distill
+.claude/skills/code-capture/scripts/import  statamic-distill
+.claude/skills/code-slides/scripts/preview  statamic-distill
+```
+
+**Demo copy is light and written from nobody's point of view**: plain guide-style text about Brighton, no narrator. The images in `public/assets/brighton/` are flat illustrations drawn for the lab as SVG and rasterised, so there is no licence question.
+
+**The `sections` index has to be populated by saving the demo entry, not by `search:update`.** See the search findings below. Re-save it from the control panel, or with `Entry::find('eea709d1-127a-4f83-bf73-20102c801d6a')->save()` in tinker, before capturing the search slide.
+
+## Findings
+
+Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch. **Not fixed here**: bug fixes are a separate pass on the package's `main`.
+
+**Confirmed bugs**
+
+- **`info:parent` is wrong for every item after the first expanded container.** `Collector::$parent` is assigned before descending into a replicator, Bard, Grid, set or row, and never restored on the way back up, so siblings inherit the last container walked. In the Kitchen Sink `builder.1` reports `builder.0.content` as its parent, `builder.2` reports `builder.1`, and the root `content` field reports `builder.8.content`. Visible in the master table's parent column and in the card parents on `/tests/bard`. The tag docs' `info:parent:id` recipe depends on it.
+- **`distill:bard` breaks on `save_html` Bard fields.** `Distill::extractBard()` flattens each field's raw value, and a `save_html` field's raw value is an HTML string, so the result is a list of strings rather than ProseMirror nodes and `| bard_html` throws `Cannot access offset of type string on string` in `CoreModifiers::bardHtml()`. `/tests/bard-html` shows the bad value through `to_json` rather than crashing.
+- **`search:update` indexes no Distill items on Statamic 6.** Core's `Entries` searchable `provide()` now returns `pluck('reference')`, plain strings, and `ItemProvider::provide()` passes them straight to `Distill::query()`, which walks a string and finds nothing. A full rebuild therefore drops every Distill item from the index.
+- **Saving an entry only indexes its items when the same index also lists a plain searchable for that collection.** `ItemProvider::contains()` asks the shared core provider with no keys, so it relies on keys another searchable left on that instance. With only `distill:collection:demos:sections` the demo's sections never reached the index on save; adding `collection:demos` beside it, as the docs example happens to, made all three appear. One A/B test, so treat the mechanism as a strong hypothesis.
+- **A Bard search field is indexed as rendered HTML.** `Item::getSearchValue()` returns the `Value`, which the index stores as its string form, markup and unresolved `entry::` hrefs included, so `?q=strong` on `/tests/search` matches the Arrival section through its `<strong>` tag.
+- **The source entry keeps an `info` supplement after a query.** The collector calls `setSupplement('info')` on the object it walks, the depth 0 entry included, so after `distill:page` the page has `page:info:type` of `entry:tests` where it had none before (`/tests/relationships`, last panel), and `/tests/php` shows the same on an entry passed to `Distill::query()`.
+- **`text`, `bard` and `count` cannot be queried as `distill:{name}`.** The sub-tags win: with variables of those names in context, `distill:count` returns 0 and `distill:text` returns empty (`/tests/raw`). `from="count"` works.
+
+Read from source in the website's pre-launch QA on 2026-10-30, not run here:
+
+- **`distill:count` ignores `limit` and `offset`.** `Items::count()` counts the bare query, while `get()` goes through Statamic's `GetsQueryResults`, which applies them.
+
+**Refuted or narrowed**
+
+- **Duplicate relations do not share an `info:path`.** Each resolved entry, term and asset is a fresh object (distinct `spl_object_id` for the two Royal Pavilion hits and the three seafront.jpg hits), so each keeps its own path, and `unique` keeps the first occurrence's. The shared-object worry only bites on objects the caller passes in, which is the supplement finding above.
+- **The `mark:{type}` concatenation bug in the package's CLAUDE.md is already fixed**: marks come back as `mark:bold`, `mark:italic` and `mark:link`.
+- **Bard inline images are missed by "find every image"**, as suspected: they are `node:image` items whose `attrs.src` is an `asset::` reference Distill does not resolve, so `type="asset:*"` never sees the gull in the Arrival section.
+
+**Behaviour worth documenting**
+
+- **`where('enabled', false)` matches every set**, not just disabled ones, because enabled sets have no `enabled` key and the comparison is loose (`null == false`). `whereNotNull('enabled')`, or `enabled:exists="true"` in the tag, isolates the disabled sets (`/tests/disabled-sets`, last two panels).
+- **The README's Grid example returns nothing until a category is chosen.** With no `?category`, `:category:is="get:category"` becomes `where('category', '=', null)`; that is Statamic's own condition handling, the same as the collection tag.
+- **The docs' "Query a raw array" example uses `distill:tags`**, but a list field is `value:list`, which Distill does not walk, so it returns nothing on a real `tags` field. It works on a raw array variable.
+- **Two stills on one query do not combine their types.** `still="sections|videos"` returns the videos: the second still's `type()` and `path()` replace the first's.
+- **`distill:text` includes every text field**, URLs and CTA labels among them.
+
+## Things to know
+
+- **Entries are baked verbatim and must stay byte-stable.** Saving through the CP or tinker rewrites the file in blueprint field order and adds `updated_by` and `updated_at`. That changes nothing Distill sees, but bake the result deliberately or put the file back.
+- **`users/author@example.test.yaml` is lab content**: the sample author the `authors` field points at, with no password. Every other user file, the skip user included, is git-ignored and created on demand.
+- **Assets** are in `public/assets/brighton/`, container `assets`. Their `.meta` files are generated and not baked.
+- **Antlers does not concatenate with `+` inside a partial's parameters**: `:note="name + ' / ' + price"` renders mangled. Interpolate instead: `note="{{ name }} / {{ price }}"`.
+- **Pro is enabled** in `.env` by `statamic new`. The addon has no editions.
+
+## Rebuilding
+
+This lab is disposable, and everything in it worth keeping is baked into `.lab/` in the package repo, a flat mirror of these paths copied over a fresh `statamic new` shell. To rebuild it, run the `setup-lab` skill; it creates the shell, strips the boilerplate, copies the overlay over and runs `composer`, `npm install` and `npm run build`. Then re-save the demo entry to populate the `sections` index.
+
+To add something that should survive a rebuild, re-run `setup-lab` with that instruction, so the change is made here, verified and baked in the same pass. Do not edit `.lab/` by hand, and never sync the whole lab into it.
+
+**Changing demo content invalidates the marketplace slides.** Bake the change, then recapture and re-import in the website project, and check the slide's code still matches its page.
+
+## Commands
+
+- `npm run build` for the frontend (no dev server needed for captures)
+- `herd php artisan statamic:stache:clear` after editing content files by hand
+
+## Skip (local login)
+
+Local-only login bypass from the machine's skip package (`~/Packages/skip`), configured in `.claude/skip.json`: `GET /!/skip/{handle}` logs in as `{handle}@example.test` and lands on `?redirect=` (a path on this site) or the handle's own `redirect`. Example: `/!/skip/admin`. A listed handle with no user yet is created on its first login.

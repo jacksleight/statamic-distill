@@ -1,0 +1,133 @@
+title: Brighton
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              required: true
+              validate:
+                - required
+          -
+            handle: builder
+            field:
+              type: replicator
+              display: Builder
+              sets:
+                main:
+                  display: Main
+                  sets:
+                    hero:
+                      display: Hero
+                      fields:
+                        -
+                          handle: image
+                          field:
+                            type: assets
+                            display: Image
+                            container: assets
+                            max_files: 1
+                    section:
+                      display: Section
+                      fields:
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: Heading
+                        -
+                          handle: content
+                          field:
+                            type: bard
+                            display: Content
+                            buttons:
+                              - h3
+                              - bold
+                              - italic
+                              - anchor
+                    gallery:
+                      display: Gallery
+                      fields:
+                        -
+                          handle: images
+                          field:
+                            type: assets
+                            display: Images
+                            container: assets
+                    quote:
+                      display: Quote
+                      fields:
+                        -
+                          handle: text
+                          field:
+                            type: textarea
+                            display: Text
+                        -
+                          handle: cite
+                          field:
+                            type: text
+                            display: Cite
+                    video:
+                      display: Video
+                      fields:
+                        -
+                          handle: url
+                          field:
+                            type: text
+                            display: URL
+                        -
+                          handle: title
+                          field:
+                            type: text
+                            display: Title
+                    cards:
+                      display: Cards
+                      fields:
+                        -
+                          handle: body
+                          field:
+                            type: bard
+                            display: Body
+                            buttons:
+                              - bold
+                              - italic
+                            sets:
+                              main:
+                                display: Main
+                                sets:
+                                  card_set:
+                                    display: 'Card Set'
+                                    fields:
+                                      -
+                                        import: cards
+          -
+            handle: kiosk_menu
+            field:
+              type: grid
+              display: 'Kiosk Menu'
+              dtl_type: menu_item
+              fields:
+                -
+                  handle: name
+                  field:
+                    type: text
+                    display: Name
+                -
+                  handle: category
+                  field:
+                    type: select
+                    display: Category
+                    options:
+                      savoury: Savoury
+                      sweet: Sweet
+                      drinks: Drinks
+                -
+                  handle: price
+                  field:
+                    type: float
+                    display: Price

@@ -1,0 +1,56 @@
+<article class="demo">
+    {{ builder }}
+        {{ if type == 'hero' }}
+            <header id="{{ id }}" class="demo-hero">
+                <img src="{{ image:url }}" alt="">
+                <h1 class="demo-title">{{ page:title }}</h1>
+            </header>
+        {{ elseif type == 'section' }}
+            <section id="{{ id }}" class="demo-section">
+                <h2>{{ heading }}</h2>
+                <div class="demo-content">{{ content }}</div>
+            </section>
+        {{ elseif type == 'gallery' }}
+            <div id="{{ id }}" class="demo-gallery">
+                {{ images }}<img src="{{ url }}" alt="">{{ /images }}
+            </div>
+        {{ elseif type == 'quote' }}
+            <blockquote id="{{ id }}" class="demo-quote">
+                <p>{{ text }}</p>
+                <cite>{{ cite }}</cite>
+            </blockquote>
+        {{ elseif type == 'video' }}
+            <a id="{{ id }}" class="demo-video" href="{{ url }}">
+                <span class="demo-play"></span>
+                <span>{{ title }}</span>
+            </a>
+        {{ elseif type == 'cards' }}
+            <section id="{{ id }}" class="demo-section">
+                {{ body }}
+                    {{ if type == 'text' }}
+                        <div class="demo-content">{{ text }}</div>
+                    {{ elseif type == 'card_set' }}
+                        <div class="demo-cards">
+                            {{ cards }}
+                                {{ if type == 'card' }}
+                                    <div class="demo-card"><h3>{{ title }}</h3><p>{{ text }}</p></div>
+                                {{ else }}
+                                    <a class="demo-card demo-card-cta" href="{{ link:url }}">{{ label }} &rarr;</a>
+                                {{ /if }}
+                            {{ /cards }}
+                        </div>
+                    {{ /if }}
+                {{ /body }}
+            </section>
+        {{ /if }}
+    {{ /builder }}
+
+    <section class="demo-section">
+        <h2>From the kiosk</h2>
+        <table class="demo-menu">
+            {{ kiosk_menu }}
+                <tr><td>{{ name }}</td><td>{{ category:label }}</td><td>&pound;{{ price }}</td></tr>
+            {{ /kiosk_menu }}
+        </table>
+    </section>
+</article>

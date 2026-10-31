@@ -1,0 +1,37 @@
+{{ partial:heading }}
+
+{{ page_info_before = page:info:type ?? 'none' }}
+
+{{ partial:panel heading='distill:page type="asset:*"' expect="seafront.jpg three times (builder.1.image.0, builder.2.images.2, images.1); the gull inside the Bard is a node:image, not an asset" }}
+    <table>{{ distill:page type="asset:*" }}{{ partial:row :note="basename" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="asset:*" unique="true"' expect="seafront.jpg once, reported at its first path, builder.1.image.0" }}
+    <table>{{ distill:page type="asset:*" unique="true" }}{{ partial:row :note="basename" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="asset:*" is_image:is="true" limit="1"' expect="seafront.jpg at builder.1.image.0" }}
+    <table>{{ distill:page type="asset:*" is_image:is="true" limit="1" }}{{ partial:row :note="url" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="entry:*"' expect="Palace Pier from the CTA, Royal Pavilion from the nested CTA and places.0, The Lanes from places.1" }}
+    <table>{{ distill:page type="entry:*" }}{{ partial:row :note="title" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="entry:*" unique="true"' expect="three entries, the Pavilion at its first path" }}
+    <table>{{ distill:page type="entry:*" unique="true" }}{{ partial:row :note="title" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="term:*|user"' expect="two topics and the sample author" }}
+    <table>{{ distill:page type="term:*|user" }}{{ partial:row :note="title ?? name" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="node:image"' expect="the inline Bard image, whose src is an asset:: reference Distill does not resolve" }}
+    <table>{{ distill:page type="node:image" }}{{ partial:row :note="attrs:src" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='info:source:title after a relationship query' expect="Kitchen Sink, and the page itself should have no info of its own" }}
+    {{ distill:page type="entry:*" limit="1" }}<p class="font-mono text-xs">info:source:title = {{ info:source:title }}</p>{{ /distill:page }}
+    <p class="mt-2 font-mono text-xs">page:info:type before any query = "{{ page_info_before }}"</p>
+    <p class="mt-1 font-mono text-xs">page:info:type after the queries = "{{ page:info:type ?? 'none' }}"</p>
+{{ /partial:panel }}

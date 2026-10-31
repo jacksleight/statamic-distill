@@ -1,0 +1,15 @@
+title: CTA
+fields:
+  -
+    handle: label
+    field:
+      type: text
+      display: Label
+  -
+    handle: link
+    field:
+      type: entries
+      display: Link
+      max_items: 1
+      collections:
+        - places

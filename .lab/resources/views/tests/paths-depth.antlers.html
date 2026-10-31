@@ -1,0 +1,37 @@
+{{ partial:heading }}
+
+{{ partial:panel heading='distill:page path="builder.*.image"' expect="value:assets at builder.1.image only" }}
+    <table>{{ distill:page path="builder.*.image" }}{{ partial:row }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page path="**.image"' expect="builder.1.image only: its asset is builder.1.image.0, which does not end in image, and the inline Bard image sits at a node index" }}
+    <table>{{ distill:page path="**.image" }}{{ partial:row }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page path="builder.0.*|builder.1.*"' expect="the fields of the first two sets" }}
+    <table>{{ distill:page path="builder.0.*|builder.1.*" }}{{ partial:row }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page depth="1"' expect="one value per top level field" }}
+    <table>{{ distill:page depth="1" }}{{ partial:row }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="value:text" min_depth="3" max_depth="3"' expect="text fields directly inside builder sets and Grid rows, nothing from the Bard card sets, which are deeper" }}
+    <table>{{ distill:page type="value:text" min_depth="3" max_depth="3" }}{{ partial:row :note="value" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="value:text" expand="value:replicator|set:*"' expect="the root text fields and those in builder sets, none from the root Bard, the cards Bard or the Grids" }}
+    <table>{{ distill:page type="value:text" expand="value:replicator|set:*" }}{{ partial:row :note="value" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:builder max_depth="1" include_source="true"' expect="value:replicator at an empty path first, then each set" }}
+    <table>{{ distill:builder max_depth="1" include_source="true" }}{{ partial:row note="&nbsp;" }}{{ /distill:builder }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page path="builder.7.body.1.attrs.values.**"' expect="the card set's replicator and its cards, under attrs.values" }}
+    <table>{{ distill:page path="builder.7.body.1.attrs.values.**" }}{{ partial:row :note="info:name" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="*"' expect="user only, a single asterisk does not cross the colon" }}
+    <table>{{ distill:page type="*" }}{{ partial:row :note="name" }}{{ /distill:page }}</table>
+{{ /partial:panel }}

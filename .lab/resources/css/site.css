@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@source "../views";
+@source "../../content";
+
+.content :where(h1) { @apply mt-6 mb-2 text-2xl font-semibold tracking-tight text-zinc-950 first:mt-0; }
+.content :where(h2) { @apply mt-6 mb-2 text-xl font-semibold tracking-tight text-zinc-950 first:mt-0; }
+.content :where(h3) { @apply mt-5 mb-2 text-lg font-semibold tracking-tight text-zinc-950 first:mt-0; }
+.content :where(p) { @apply my-3 first:mt-0 last:mb-0; }
+.content :where(ul) { @apply my-3 list-disc pl-5; }
+.content :where(a) { @apply text-zinc-950 underline decoration-zinc-950/25 underline-offset-3; }
+.content :where(img) { @apply my-3 max-w-40 rounded-lg; }
+
+@theme {
+    --font-demo-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-demo-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --font-demo-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --color-demo-ink: #16181d;
+    --color-demo-muted: #5b6472;
+    --color-demo-rule: #e2e5ea;
+    --color-demo-accent: #d94f2b;
+}
+
+.demo-body {
+    background: #fbfaf8;
+    color: var(--color-demo-ink);
+    font-family: var(--font-demo-serif);
+}
+
+.demo {
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 3rem 2rem 5rem;
+}
+
+.demo-kicker { color: var(--color-demo-accent); font-family: var(--font-demo-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.demo-title { font-family: var(--font-demo-sans); font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-top: 1.25rem; }
+.demo-lead { color: var(--color-demo-muted); font-size: 1.25rem; line-height: 1.5; margin-top: 0.75rem; }
+
+.demo-hero img { aspect-ratio: 10 / 7; border-radius: 10px; object-fit: cover; width: 100%; }
+.demo-section { margin-top: 3rem; }
+.demo-section h2 { font-family: var(--font-demo-sans); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.demo-content { font-size: 1.0625rem; line-height: 1.7; }
+.demo-content :where(p) { margin: 0.9em 0; }
+.demo-content > :first-child { margin-top: 0; }
+.demo-content > :last-child { margin-bottom: 0; }
+.demo-content :where(a) { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-demo-accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.demo-content :where(strong) { font-weight: 700; }
+.demo-gallery { display: grid; gap: 0.75rem; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; }
+.demo-gallery img { aspect-ratio: 1; border-radius: 8px; object-fit: cover; width: 100%; }
+.demo-quote { border-left: 3px solid var(--color-demo-accent); margin-top: 3rem; padding-left: 1.25rem; }
+.demo-quote p { font-size: 1.375rem; line-height: 1.4; }
+.demo-quote cite { color: var(--color-demo-muted); display: block; font-family: var(--font-demo-sans); font-size: 0.875rem; font-style: normal; margin-top: 0.5rem; }
+.demo-video { align-items: center; border: 1px solid var(--color-demo-rule); border-radius: 8px; display: flex; font-family: var(--font-demo-sans); gap: 0.75rem; margin-top: 1rem; padding: 0.75rem 1rem; }
+.demo-play { background: var(--color-demo-accent); border-radius: 999px; height: 1.5rem; width: 1.5rem; }
+.demo-cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
+.demo-card { border: 1px solid var(--color-demo-rule); border-radius: 8px; font-family: var(--font-demo-sans); padding: 1rem; }
+.demo-card h3 { font-weight: 700; }
+.demo-card p { color: var(--color-demo-muted); font-size: 0.875rem; margin-top: 0.25rem; }
+.demo-card-cta { background: var(--color-demo-ink); color: #fff; font-weight: 600; }
+.demo-menu { font-family: var(--font-demo-sans); margin-top: 1rem; width: 100%; }
+.demo-menu td { border-top: 1px solid var(--color-demo-rule); padding: 0.4rem 0; }
+.demo-menu td:last-child { text-align: right; }
+
+.shot { display: flex; justify-content: center; padding: 3rem; }
+.shot > * { width: fit-content; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px rgb(22 24 29 / 0.08); font-family: var(--font-demo-sans); }
+
+.shot-images { display: grid; gap: 0.875rem; grid-template-columns: repeat(2, 13rem); padding: 1rem; }
+.shot-images figure { margin: 0; }
+.shot-images img { aspect-ratio: 10 / 7; border-radius: 6px; display: block; object-fit: cover; width: 100%; }
+.shot-images figcaption { color: var(--color-demo-ink); font-family: var(--font-demo-mono); font-size: 1.0625rem; margin-top: 0.5rem; }
+
+.shot-excerpt { padding: 1rem 1.25rem; width: 22rem !important; }
+.shot-excerpt h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+.shot-excerpt p { color: var(--color-demo-muted); font-size: 0.9375rem; line-height: 1.5; margin-top: 0.375rem; }
+.shot-excerpt p:last-child { border-top: 1px solid var(--color-demo-rule); font-family: var(--font-demo-mono); font-size: 0.8125rem; margin-top: 0.875rem; padding-top: 0.75rem; }
+
+.shot-menu { color: var(--color-demo-muted); font-size: 0.9375rem; padding: 0.5rem 1.25rem 0.875rem; text-align: right; width: 20rem !important; }
+.shot-menu p { align-items: baseline; border-bottom: 1px solid var(--color-demo-rule); color: var(--color-demo-ink); display: flex; font-size: 1.125rem; justify-content: space-between; padding: 0.75rem 0; text-align: left; }
+.shot-menu p:last-of-type { margin-bottom: 0.875rem; }
+.shot-menu b { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.shot-search { min-width: 22rem; padding: 0.75rem; }
+.shot-query { border: 1px solid var(--color-demo-rule); border-radius: 8px; color: var(--color-demo-ink); font-size: 1rem; margin-bottom: 0.5rem; padding: 0.625rem 0.875rem; }
+.shot-query::before { color: var(--color-demo-muted); content: "Search: "; }
+.shot-search a { border-radius: 8px; display: block; padding: 0.625rem 0.875rem; }
+.shot-search a + a { border-top: 1px solid var(--color-demo-rule); }
+.shot-search b { display: block; font-size: 1.0625rem; font-weight: 600; }
+.shot-search span { color: var(--color-demo-muted); display: block; font-family: var(--font-demo-mono); font-size: 0.8125rem; margin-top: 0.125rem; }
+
+.shot-dump { font-family: var(--font-demo-mono); font-size: 0.875rem; line-height: 1.7; padding: 1rem 1.25rem; white-space: pre; }

@@ -1,0 +1,48 @@
+{{ partial:heading }}
+
+<p class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+    <a class="rounded bg-white px-2 py-1 ring-1 ring-zinc-950/10" href="?">no params</a>
+    <a class="rounded bg-white px-2 py-1 ring-1 ring-zinc-950/10" href="?category=sensor">?category=sensor</a>
+    <a class="rounded bg-white px-2 py-1 ring-1 ring-zinc-950/10" href="?sort=price:desc">?sort=price:desc</a>
+    <a class="rounded bg-white px-2 py-1 ring-1 ring-zinc-950/10" href="?category=sensor&sort=price">?category=sensor&amp;sort=price</a>
+    <a class="rounded bg-white px-2 py-1 ring-1 ring-zinc-950/10" href="?category=nothing">?category=nothing</a>
+</p>
+
+{{ partial:panel heading='distill:parts_list depth="1" paginate="3" :category:is="get:category" :sort="get:sort"' expect="no_results with no params, because get:category is null and the is condition then matches only a null category; ?category=sensor gives three sensors, sortable with ?sort" }}
+    {{ distill:parts_list depth="1" paginate="3" :category:is="get:category" :sort="get:sort" }}
+        <table>
+            {{ if no_results }}<p class="font-mono text-xs">no_results</p>{{ /if }}
+            {{ items }}{{ partial:row note="{{ name }} / {{ category }} / {{ price }}" }}{{ /items }}
+        </table>
+        {{ paginate }}
+            <p class="mt-3 font-mono text-xs">
+                <a href="{{ prev_page }}">prev</a>
+                {{ current_page }} of {{ total_pages }} ({{ total_items }} items)
+                <a href="{{ next_page }}">next</a>
+            </p>
+        {{ /paginate }}
+    {{ /distill:parts_list }}
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:parts_list depth="1" :category:is="get:category" as="parts"' expect="total_results, or no_results on ?category=nothing" }}
+    {{ distill:parts_list depth="1" :category:is="get:category" as="parts" }}
+        {{ if no_results }}
+            <p class="font-mono text-xs">no_results</p>
+        {{ else }}
+            <p class="font-mono text-xs">total_results = {{ total_results }}</p>
+            <table>{{ parts }}{{ partial:row :note="name" }}{{ /parts }}</table>
+        {{ /if }}
+    {{ /distill:parts_list }}
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:count from="parts_list" type="row:part"' expect="7" }}
+    {{ distill:count from="parts_list" type="row:part" }}
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:parts_list depth="1" sort="price" limit="2" offset="1"' expect="the second and third cheapest parts" }}
+    <table>{{ distill:parts_list depth="1" sort="price" limit="2" offset="1" }}{{ partial:row note="{{ name }} / {{ price }}" }}{{ /distill:parts_list }}</table>
+{{ /partial:panel }}
+
+{{ partial:panel heading='distill:page type="row:*"' expect="row:part for the Parts List, row:unknown for the Plain Grid, which has no Distill Type" }}
+    <table>{{ distill:page type="row:*" }}{{ partial:row :note="name ?? label" }}{{ /distill:page }}</table>
+{{ /partial:panel }}
