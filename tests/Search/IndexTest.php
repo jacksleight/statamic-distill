@@ -1,11 +1,13 @@
 <?php
 
+use Illuminate\Support\Facades\Queue;
 use JackSleight\StatamicDistill\Stills\Still;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Collection;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Search;
 use Statamic\Search\Documents;
+use Statamic\Search\InsertMultipleJob;
 
 class SectionsStill extends Still
 {
@@ -96,4 +98,20 @@ it('indexes items when the index is rebuilt', function () {
     Search::index('sections')->update();
 
     expect(searchReferences('sections', 'Arrival'))->toBe(['distill::entry::page-one::builder.0']);
+});
+
+it('leaves the other searchables in the index alone', function () {
+    useSearchIndexes([
+        'mixed' => ['distill:collection:pages:sections', 'collection:places'],
+    ]);
+    makePage(quietly: true);
+    Entry::make()->collection('places')->id('pier')->slug('pier')->data(['title' => 'Pier'])->saveQuietly();
+    Queue::fake();
+
+    Search::index('mixed')->update();
+
+    expect(Queue::pushed(InsertMultipleJob::class)->flatMap->documents->all())->toBe([
+        'distill::entry::page-one::builder.0',
+        'entry::pier',
+    ]);
 });

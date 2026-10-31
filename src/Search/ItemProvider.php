@@ -67,12 +67,14 @@ class ItemProvider extends Provider
 
     protected function getSourceProvider($source, $keys = null)
     {
-        if (is_string($source)) {
-            return app(Providers::class)
-                ->make($source, $this->index, $keys);
+        $type = is_string($source) ? $source : app(Manager::class)->getSourceType($source);
+
+        $provider = clone app(Providers::class)->providers()->get($type);
+        $provider->setIndex($this->index);
+        if ($keys) {
+            $provider->setKeys($keys);
         }
 
-        return app(Providers::class)
-            ->make(app(Manager::class)->getSourceType($source), $this->index, $keys);
+        return $provider;
     }
 }

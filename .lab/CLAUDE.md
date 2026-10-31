@@ -86,6 +86,8 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 - **`search:update` indexed no Distill items on Statamic 6.** Core's searchables return references from `provide()` there, and a rebuild resolves them through each provider's `find()`, while Statamic 5 returns objects. `ItemProvider::provide()` walked the reference strings and found nothing; it now resolves them and returns references when its source provider did.
 - **Creating any entry threw a `TypeError` once an index listed a `distill:` searchable.** `Manager::processCurrentSource()` looked up the stored copy of a new entry, got null and processed it anyway, and `getSourceType(null)` made `restructureKeys()->only(null)` return every key. It now returns no items when there is no stored copy. Found while reproducing the `search:update` bug; a new `places` entry shows it.
 
+- **A `distill:` searchable could replace the plain searchable beside it.** Statamic hands out one shared provider instance per searchable type, and `ItemProvider` called `setKeys()` on it, so with `['distill:collection:demos:sections', 'collection:places']` a rebuild indexed the `demos` entry in place of the three `places` entries. The sync queue hides it, because each insert job rebuilds the index's providers; it shows with `Queue::fake()`. `ItemProvider` now clones the provider it uses.
+
 **Refuted or narrowed**
 
 - **Duplicate relations do not share an `info:path`.** Each resolved entry, term and asset is a fresh object (distinct `spl_object_id` for the two Royal Pavilion hits and the three seafront.jpg hits), so each keeps its own path, and `unique` keeps the first occurrence's. The shared-object worry only bites on objects the caller passes in, which is the supplement finding above.
