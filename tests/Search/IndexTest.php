@@ -88,11 +88,11 @@ function createSearchIndexes()
         ->each(fn ($name) => Search::index($name)->insertDocuments(new Documents([])));
 }
 
-function makePage(array $sets = [], bool $quietly = false)
+function makePage(?array $sets = null, bool $quietly = false)
 {
     $entry = Entry::make()->collection('pages')->id('page-one')->slug('one')->data([
         'title' => 'Page',
-        'builder' => $sets ?: [
+        'builder' => $sets ?? [
             makeReplicatorSet('section', ['heading' => 'Arrival']),
             makeReplicatorSet('quote', ['heading' => 'Departure']),
         ],
@@ -169,4 +169,13 @@ it('indexes only the items from the index\'s own stills', function () {
         'quotes' => [[], ['distill::entry::page-one::builder.1']],
         'sets' => [['distill::entry::page-one::builder.0'], ['distill::entry::page-one::builder.1']],
     ]);
+});
+
+it('skips indexed items that no longer exist', function () {
+    createSearchIndexes();
+    makePage();
+
+    makePage([], quietly: true);
+
+    expect(searchReferences('sections', 'Arrival'))->toBe([]);
 });

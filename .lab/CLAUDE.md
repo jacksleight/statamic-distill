@@ -91,6 +91,8 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 
 - **A still's items leaked into every other index on save.** The updater runs every still configured for the collection and offers each item to every index, and `contains()` never asked which still produced it. `Manager::processSource()` now dedupes items by path and records the stills that produced each one in a `stills` supplement, and `contains()` requires one of the index's own. A runtime index on the `videos` still beside `tests` gets only the Kitchen Sink's videos, and `tests` only its sections.
 
+- **One stale Distill result broke the whole search.** `ItemProvider::find()` returned null for an indexed item whose path no longer existed (content changed without a save, such as a deploy), and core's `transformResults()` threw `Call to a member function toSearchResult() on null`. It now drops missing items, as core's `Entries::find()` does. A planted `builder.99` document in the `tests` index gave a 500 on `/tests/search` before and a 200 after. An item whose path now holds a different item still resolves to that one, which is the same staleness core shows for an entry.
+
 **Refuted or narrowed**
 
 - **Duplicate relations do not share an `info:path`.** Each resolved entry, term and asset is a fresh object (distinct `spl_object_id` for the two Royal Pavilion hits and the three seafront.jpg hits), so each keeps its own path, and `unique` keeps the first occurrence's. The shared-object worry only bites on objects the caller passes in, which is the supplement finding above.

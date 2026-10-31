@@ -29,7 +29,9 @@ class ItemProvider extends Provider
                     ->first();
 
                 return $item;
-            });
+            })
+            ->filter()
+            ->values();
     }
 
     public function provide(): Collection
