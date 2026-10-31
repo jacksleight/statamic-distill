@@ -58,23 +58,29 @@ class ItemProvider extends Provider
         }
 
         $source = $searchable->info->source;
-        if (! $this->getSourceProvider($source)->contains($source)) {
+        if (! count(app(Manager::class)->getSourceStills($source, $this->keys))) {
             return false;
         }
 
-        return true;
+        return $this->getSourceProvider($source, [$this->getSourceHandle($source)])->contains($source);
     }
 
-    protected function getSourceProvider($source, $keys = null)
+    protected function getSourceProvider($source, $keys)
     {
         $type = is_string($source) ? $source : app(Manager::class)->getSourceType($source);
 
         $provider = clone app(Providers::class)->providers()->get($type);
-        $provider->setIndex($this->index);
-        if ($keys) {
-            $provider->setKeys($keys);
-        }
 
-        return $provider;
+        return $provider
+            ->setIndex($this->index)
+            ->setKeys($keys);
+    }
+
+    protected function getSourceHandle($source)
+    {
+        return match (app(Manager::class)->getSourceType($source)) {
+            'collection' => $source->collection()->handle(),
+            'taxonomy' => $source->taxonomy()->handle(),
+        };
     }
 }

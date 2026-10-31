@@ -66,17 +66,17 @@ class Manager
         return $this->current[$source->reference()] ?? collect();
     }
 
-    public function getSourceStills($source = null)
+    public function getSourceStills($source = null, $keys = null)
     {
         $type = $this->getSourceType($source);
 
-        $keys = collect(config('statamic.search.indexes'))
+        $keys = $keys ?? collect(config('statamic.search.indexes'))
             ->pluck('searchables')
             ->flatten()
             ->unique()
             ->filter(fn ($key) => Str::startsWith($key, 'distill:'))
             ->map(fn ($key) => Str::after($key, ':'));
-        if (! $keys->count()) {
+        if (! count($keys)) {
             return [];
         }
 

@@ -115,3 +115,15 @@ it('leaves the other searchables in the index alone', function () {
         'entry::pier',
     ]);
 });
+
+it('indexes items on save when the index lists only Distill searchables', function () {
+    useSearchIndexes([
+        'places' => ['collection:places'],
+        'sections' => ['distill:collection:pages:sections'],
+    ]);
+    createSearchIndexes();
+
+    makePage();
+
+    expect(searchReferences('sections', 'Arrival'))->toBe(['distill::entry::page-one::builder.0']);
+});
