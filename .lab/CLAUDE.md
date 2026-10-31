@@ -70,8 +70,6 @@ Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch
 
 **Confirmed bugs**
 
-- **`text`, `bard` and `count` cannot be queried as `distill:{name}`.** The sub-tags win: with variables of those names in context, `distill:count` returns 0 and `distill:text` returns empty (`/tests/raw`). `from="count"` works.
-
 Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 
 - **`distill:count` ignores `limit` and `offset`.** `Items::count()` counts the bare query, while `get()` goes through Statamic's `GetsQueryResults`, which applies them.
@@ -110,6 +108,7 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 - **The docs' "Query a raw array" example uses `distill:tags`**, but a list field is `value:list`, which Distill does not walk, so it returns nothing on a real `tags` field. It works on a raw array variable.
 - **Two stills on one query do not combine their types.** `still="sections|videos"` returns the videos: the second still's `type()` and `path()` replace the first's.
 - **`distill:text` includes every text field**, URLs and CTA labels among them.
+- **`text`, `bard` and `count` cannot be queried as `distill:{name}`.** The sub-tags win: with variables of those names in context, `distill:count` returns 0 and `distill:text` returns empty (`/tests/raw`). `from="count"` works. Left as it is, because an explicit sub-tag method always beats the wildcard in Statamic's tags; the tag docs' Basic Usage now says those names need `from`.
 
 ## Things to know
 

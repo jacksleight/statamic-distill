@@ -32,6 +32,10 @@ The source can be any variable in the current context, a field, a raw array, or 
 It's the *name* of the variable that you pass, not the value itself. Distill looks the variable up in the context so it can work with the field's underlying data.
 :::
 
+:::note
+`count`, `text` and `bard` are tags of their own ([Counting](#counting) and [Text & Bard](text-and-bard)), so a variable with one of those names has to be passed with `from`, as in `{{ distill from="text" }}`.
+:::
+
 Inside the tag pair each item's own data is available, so a set gives you its fields, a Grid row its columns, an asset its `url` and so on. Individual field values and raw scalars are wrapped so they're available as `{{ value }}`. Every item also includes an [info](#the-info-object) object.
 
 ---
