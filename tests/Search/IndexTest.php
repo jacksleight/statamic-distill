@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Queue;
+use JackSleight\StatamicDistill\Facades\Distill;
 use JackSleight\StatamicDistill\Stills\Still;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Collection;
@@ -178,4 +179,18 @@ it('skips indexed items that no longer exist', function () {
     makePage([], quietly: true);
 
     expect(searchReferences('sections', 'Arrival'))->toBe([]);
+});
+
+it('gives the index the raw value of each field', function () {
+    $value = makeValue([
+        'type' => 'replicator',
+        'sets' => makeSets(['block' => ['heading' => 'text', 'body' => 'bard']]),
+    ], [
+        makeReplicatorSet('block', ['heading' => 'Arrival', 'body' => [makeParagraph('Hello')]]),
+    ], 'builder');
+
+    $item = Distill::query($value)->type('set:block')->get()->first();
+
+    expect($item->getSearchValue('heading'))->toBe('Arrival')
+        ->and($item->getSearchValue('body'))->toBe([makeParagraph('Hello')]);
 });

@@ -70,7 +70,6 @@ Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch
 
 **Confirmed bugs**
 
-- **A Bard search field is indexed as rendered HTML.** `Item::getSearchValue()` returns the `Value`, which the index stores as its string form, markup and unresolved `entry::` hrefs included, so `?q=strong` on `/tests/search` matches the Arrival section through its `<strong>` tag.
 - **`text`, `bard` and `count` cannot be queried as `distill:{name}`.** The sub-tags win: with variables of those names in context, `distill:count` returns 0 and `distill:text` returns empty (`/tests/raw`). `from="count"` works.
 
 Read from source in the website's pre-launch QA on 2026-10-30, not run here:
@@ -95,6 +94,8 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 - **`distill:bard` broke on `save_html` Bard fields.** `Distill::extractBard()` flattened each field's raw value, and a `save_html` field's is an HTML string, so `| bard_html` threw `Cannot access offset of type string on string`. HTML strings are now converted to ProseMirror nodes the way core's `Bard::preProcess()` does, so the Bard HTML entry renders through `bard_html` with its heading and marks intact.
 
 - **The source entry kept an `info` supplement after a query.** The collector set the supplement on the object it walked, the depth 0 entry included, and a supplement beats the entry's own data in augmentation, so an entry with a real `info` field lost it to Distill's `Info` for the rest of the request. Entries, terms, assets and users are now cloned before the supplement goes on; `/tests/relationships` and `/tests/php` both report none left on the source.
+
+- **A Bard search field was indexed as rendered HTML.** `Item::getSearchValue()` returned the augmented `Value`, stored as its HTML string, so `?q=strong` on `/tests/search` matched the Arrival section through its `<strong>` tag. It now returns the raw value, as core's entries do, so a Bard field is indexed as its ProseMirror array and one index's `transformers` see the same shape from entries and items. Like core's, that array's node types and link hrefs are searchable; a transformer is the way to clean it.
 
 **Refuted or narrowed**
 

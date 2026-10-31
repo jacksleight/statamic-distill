@@ -49,7 +49,9 @@ class Item implements Arrayable, ArrayAccess, Augmentable, ContainsQueryableValu
 
     public function getSearchValue(string $field)
     {
-        return $this->data[$field] ?? null;
+        $value = $this->data[$field] ?? null;
+
+        return $value instanceof Value ? $value->raw() : $value;
     }
 
     public function getCpSearchResultTitle()
