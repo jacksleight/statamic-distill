@@ -102,3 +102,14 @@ it('returns nothing for a value with no bard fields', function () {
 
     expect(Distill::bard($value))->toBe([]);
 });
+
+it('returns bard data from fields saved as html', function () {
+    $value = makeValue([
+        'type' => 'replicator',
+        'sets' => makeSets(['block' => ['bard_field' => ['type' => 'bard', 'save_html' => true]]]),
+    ], [
+        makeReplicatorSet('block', ['bard_field' => '<p>Hello <strong>there</strong></p>']),
+    ], 'builder');
+
+    expect(Statamic\Statamic::modify(Distill::bard($value))->bardHtml()->fetch())->toBe('<p>Hello <strong>there</strong></p>');
+});

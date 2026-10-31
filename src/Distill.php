@@ -4,6 +4,7 @@ namespace JackSleight\StatamicDistill;
 
 use JackSleight\StatamicDistill\Items\ItemCollection;
 use JackSleight\StatamicDistill\Items\QueryBuilder;
+use Statamic\Fieldtypes\Bard\Augmentor;
 use Statamic\Statamic;
 
 class Distill
@@ -85,9 +86,10 @@ class Distill
     {
         return $items
             ->map(fn ($item) => $item->originalValue('value'))
-            ->filter(fn ($value) => $value->fieldtype()->handle() === 'bard')
-            ->map->raw()
-            ->filter()
+            ->filter(fn ($value) => $value->fieldtype()->handle() === 'bard' && $value->raw())
+            ->map(fn ($value) => is_string($value->raw())
+                ? (new Augmentor($value->fieldtype()))->renderHtmlToProsemirror(str_replace('src="statamic://', 'src="', $value->raw()))['content']
+                : $value->raw())
             ->flatten(1)
             ->all();
     }
