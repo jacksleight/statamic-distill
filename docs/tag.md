@@ -170,3 +170,5 @@ The `{{ distill:count }}` tag returns the number of items a query would find, an
 ```antlers
 {{ distill:count from="builder" type="set:quote" }}
 ```
+
+Like `collection:count`, it counts every match, so `limit`, `offset` and `paginate` don't apply.

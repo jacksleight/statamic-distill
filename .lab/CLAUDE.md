@@ -66,13 +66,7 @@ cd ~/Projects/jacksleight
 
 ## Findings
 
-Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch. **Not fixed here**: bug fixes are a separate pass on the package's `main`.
-
-**Confirmed bugs**
-
-Read from source in the website's pre-launch QA on 2026-10-30, not run here:
-
-- **`distill:count` ignores `limit` and `offset`.** `Items::count()` counts the bare query, while `get()` goes through Statamic's `GetsQueryResults`, which applies them.
+Recorded from the lab on 2026-10-30, against the package's `feature/docs` branch, then fixed or settled on the package's `main` on 2026-10-31.
 
 **Fixed on `main`**
 
@@ -97,6 +91,7 @@ Read from source in the website's pre-launch QA on 2026-10-30, not run here:
 
 **Refuted or narrowed**
 
+- **`distill:count` ignoring `limit` and `offset` matches core.** `collection:count from="tests"` gives 4 with `limit="1"` and with `offset="2"`: core's `count()` skips `GetsQueryResults` just as `Items::count()` does. The tag docs' Counting section now says so.
 - **Duplicate relations do not share an `info:path`.** Each resolved entry, term and asset is a fresh object (distinct `spl_object_id` for the two Royal Pavilion hits and the three seafront.jpg hits), so each keeps its own path, and `unique` keeps the first occurrence's. The shared-object worry only bites on objects the caller passes in, which is the supplement finding above.
 - **The `mark:{type}` concatenation bug in the package's CLAUDE.md is already fixed**: marks come back as `mark:bold`, `mark:italic` and `mark:link`.
 - **Bard inline images are missed by "find every image"**, as suspected: they are `node:image` items whose `attrs.src` is an `asset::` reference Distill does not resolve, so `type="asset:*"` never sees the gull in the Arrival section.
