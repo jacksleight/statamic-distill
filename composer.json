@@ -1,5 +1,6 @@
 {
     "name": "jacksleight/statamic-distill",
+    "description": "Filter, fetch or index the values, sets and relations in your entries, however deeply they're nested.",
     "license": "MIT",
     "autoload": {
         "psr-4": {
@@ -18,7 +19,7 @@
     "extra": {
         "statamic": {
             "name": "Distill",
-            "description": "This Statamic addon allows you to filter, fetch or index the individual values, sets and relations within your entries, from both root and deeply nested fields."
+            "description": "Filter, fetch or index the values, sets and relations in your entries, however deeply they're nested."
         },
         "laravel": {
             "providers": [
