@@ -128,4 +128,4 @@ $videos = Distill::query($entry)
 
 ### Refactor nested content
 
-Because every item comes back with its path, you can use Distill to find old sets or fields in your content and then update them in place. There's a full walkthrough in [Refactoring Statamic content with Distill](https://jacksleight.com/blog/refactoring-statamic-content-with-distill).
+Because every item comes back with its path, you can use Distill to find old sets or fields in your content and then update them in place. There's a full walkthrough in [Refactoring Statamic content with Distill](https://jacksleight.dev/posts/refactoring-statamic-content-with-distill).
