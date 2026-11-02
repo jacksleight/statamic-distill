@@ -1,7 +1,6 @@
 # Changelog
 
-## 1.3.1 (Unreleased)
-
+## 1.3.1 (2026-11-02)
 - [fix] Tag min_depth and max_depth parameters had no effect
 - [fix] Saving a new entry failing when a Distill searchable is configured
 - [fix] Search index rebuilds indexing no items on Statamic 6
