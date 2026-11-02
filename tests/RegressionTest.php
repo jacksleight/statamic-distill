@@ -180,4 +180,6 @@ it('applies min_depth and max_depth tag parameters', function () {
 
     expect($render('{{ distill:builder max_depth="1" }}[{{ info:path }}]{{ /distill:builder }}'))->toBe('[0]');
     expect($render('{{ distill:builder min_depth="2" }}[{{ info:path }}]{{ /distill:builder }}'))->toBe('[0.text_field]');
+    expect($render('{{ distill:builder maxDepth="1" }}[{{ info:path }}]{{ /distill:builder }}'))->toBe('[0]');
+    expect($render('{{ distill:builder minDepth="2" }}[{{ info:path }}]{{ /distill:builder }}'))->toBe('[0.text_field]');
 })->group('regression');
