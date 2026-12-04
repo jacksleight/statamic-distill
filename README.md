@@ -14,7 +14,7 @@ This Statamic addon allows you to filter, fetch or index the individual values, 
 
 ## Examples
 
-Here are a few examples of what's possible. For more information and more examples check [the documentation](https://github.com/jacksleight/statamic-distill/blob/main/docs/examples.md).
+Here are a few examples of what's possible. For more information and more examples check [the documentation](https://jacksleight.com/code/statamic-distill/examples).
 
 ### Find every image in the page
 
@@ -57,7 +57,7 @@ $videos = Distill::query($entry)
 
 ## Documentation
 
-[Statamic Distill Documentation](https://github.com/jacksleight/statamic-distill/tree/main/docs)
+[Statamic Distill Documentation](https://jacksleight.com/code/statamic-distill)
 
 ## Sponsoring 
 
